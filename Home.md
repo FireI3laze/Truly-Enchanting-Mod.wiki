@@ -17,6 +17,7 @@ The Wand is an Item that can be crafted and is required to manage the setup for 
 - Link Mode
 - Enchant Mode
 - Bind Mode
+
 All Modes will be mentioned in the following
 
 ## Arcane Enchanting Table
