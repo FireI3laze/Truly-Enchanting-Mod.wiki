@@ -1,7 +1,7 @@
 ## In Game
 In Game you can edit and remove runes via command.
 
-### How to edit runes
+### Edit runes
 
 `/runes edit [rune_name] [category] [add/edit/remove] [block/tag/enchantment] (<min> <max>)`
 
@@ -13,7 +13,7 @@ In Game you can edit and remove runes via command.
 * * <min> the power given per block
 * * <max> the max power you can obtain from that block/tag
 
-### How to remove runes
+### Remove runes
 `runes remove [rune_name]`
 
 
@@ -37,6 +37,8 @@ Additional information:
 * * "level" defines in which level the villager can unlock the rune trade
 * * "max_uses" is wrong labeled. It defines the price of the rune
 
+If you want to remove a rune just remove the json. If you want to add a rune just copy paste an existing json and do the desired changes.
+If you want to get back to the default settings, remove the "runes" folder and restart the game. It will re-generate the default runes.
 
 ## Singleplayer / Multiplayer Information
 
