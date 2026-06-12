@@ -1,47 +1,71 @@
-## In Game
-In Game you can edit and remove runes via command.
+## Editing In Game
+Runes can be edited or removed directly in-game using commands
 
 ### Edit runes
 
 `/runes edit [rune_name] [category] [add/edit/remove] [block/tag/enchantment] (<min> <max>)`
 
-* rune_name is automatically generated based on the existing runes
-* category can be either "blocks", "block_tags" or "enchantments"
-* add/edit/remove defines if you want to add, edit or remove something in the given category
-* block/tag/enchantment requires you to specify what exactly in the category you want to modify
-* min/max can only be set if you add a block. And it defines:
-* * <min> the power given per block
-* * <max> the max power you can obtain from that block/tag
+### Example
+Add lanterns to the Village Rune, where each lantern provides 5 Runic Resonance with a maximum contribution of 20:
+
+```/runes edit village blocks add "minecraft:lantern" 5 20```
+
+
+Add all fence gates to the Village Rune, where each fence gate provides 5 Runic Resonance with a maximum contribution of 10:
+
+```/runes edit village block_tags add "#minecraft:fence_gates" 5 10```
+
+Parameters
+* rune_name – Automatically generated from the rune's ID.
+* category – One of blocks, block_tags, or enchantments.
+* add/edit/remove – Defines the operation to perform.
+* block/tag/enchantment – The target entry to modify.
+* min/max – Only applicable when adding or editing blocks or tags:
+* * min – Runic Resonance provided per block.
+* * max – Maximum Runic Resonance obtainable from that block or tag.
 
 ### Remove runes
 `runes remove [rune_name]`
 
 
-## Through Jsons
-Navigate to `~/config/truly_enchanting/runes` to find the rune definitions. Here you can change existing runes, delete them or add new ones.
+## Editing Through JSON Files
+Navigate to: 
+`~/config/truly_enchanting/runes` 
 
-After all changes done, run the `/runes reload` command to apply the changes during run time or restart the game
+This folder contains all rune definitions. You can modify existing runes, remove them, or create entirely new ones.
 
-Additional information:
-* "id" has to match the files name. It also dynamically generates the runes name based on the id/file name.
-* "color" defines the theme of the rune (hex code only).
-* "enchantments" defines the enchantments that can be unlocked. Modded Enchantments are supported.
-* "blocks" define the block pallet to unlock the enchantments. 
-* * min sets the power per block
-* * max the maximum acquirable power per block
-* "block_tags" same like blocks, just for tags (multiple blocks)
-* "loot" defines in which loot chests runes can be found in
-* * "chance" defines the odds to generate it in the given loot chests
-* "trade" defines if the runes is obtainable through villager  trades
-* * "profession" defines which villager profession can trade the rune
-* * "level" defines in which level the villager can unlock the rune trade
-* * "max_uses" is wrong labeled. It defines the price of the rune
+After making changes, either run:
 
-If you want to remove a rune just remove the json. If you want to add a rune just copy paste an existing json and do the desired changes.
+`/runes reload`
 
-If you want to get back to the default settings, remove the "runes" folder and restart the game. It will re-generate the default runes.
+or restart the game to apply the changes.
+
+### JSON Properties
+* id – Must match the file name. The rune's display name is generated from this ID.
+* color – The rune's theme color (hex value).
+* enchantments – Enchantments unlocked by the rune. Modded enchantments are supported.
+* blocks – Defines the rune's block palette.
+* min – Runic Resonance provided per block.
+* max – Maximum Runic Resonance obtainable from that block.
+* block_tags – Functions the same as blocks, but applies to entire block tags.
+* loot – Defines which loot tables can generate the rune.
+* chance – The chance for the rune to appear.
+* trade – Defines whether the rune can be obtained through villager trades.
+* profession – Villager profession offering the trade.
+* level – Required villager level.
+* max_uses – Despite its name, this value currently defines the rune's price.
+
+### Adding and Removing Runes
+
+To remove a rune, simply delete its JSON file.
+
+To create a new rune, copy an existing JSON file, rename it, and adjust its values as needed.
+
+Restoring Default Runes
+
+To restore the default rune set, delete the entire runes folder and restart the game. The folder and all default rune definitions will be regenerated automatically.
 
 
-## Singleplayer / Multiplayer Information
+## Multiplayer Information
 
-If you edit runes via command in Singleplayer, you change the jsons on your local files. If you do it on the server, your local files stay untouched and those on the server are edited instead. Singleplayer changes will be shared across all worlds you create, while the Multiplayer changes are bond to that one instance.
+Changes are written only to the server's configuration files. Your local files remain unchanged, and the modifications apply only to that specific server instance.
